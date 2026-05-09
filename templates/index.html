@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #020024, #090979,#000428);
+            overflow: hidden;
+        }
+        .container {
+            position: relative;
+            width: 400px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            box-shadow:
+                0 0 20px rgba(0, 140, 255, 0.4),
+                0 0 60px rgba(0, 80, 255, 0.2);
+            text-align: center;
+            color: white;
+            z-index: 1;
+        }
+        h1 {
+            margin-bottom: 25px;
+            font-size: 32px;
+            letter-spacing: 1px;
+            color: #8fd3ff;
+            text-shadow: 0 0 10px #3498db;
+        }
+        .subtitle {
+            margin-bottom: 30px;
+            color: #d6eaff;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #c7dfff;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.18);
+            /* box-shadow:
+                0 0 10px #4da6ff,
+                0 0 20px #1e90ff; */
+        }
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg,#00c6ff,#0072ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: scale(1.03);
+
+            box-shadow:
+                0 0 15px #00c6ff,
+                0 0 35px #0072ff;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.08);
+        }
+        a {
+            color: #7fdfff;
+            text-decoration: none;
+            word-wrap: break-word;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚀 URL Shortener</h1>
+
+        <div class="subtitle">
+            Transform long complex links into short URLs
+        </div>
+
+        <form method="POST">
+            <input type="text" name="url" placeholder="Paste your long URL here..." required>
+            <button type="submit"> Shorten URL</button>
+        </form>
+
+        {% if short_url %}
+        <div class="result">
+            <p>Your Short URL:</p>
+            <a href="{{ short_url }}" target="_blank">
+                {{ short_url }}
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
